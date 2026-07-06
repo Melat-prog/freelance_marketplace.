@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_freelance_contract_search" model="ir.ui.view">
+        <field name="name">freelance.contract.search</field>
+        <field name="model">freelance.contract</field>
+        <field name="arch" type="xml">
+            <search string="Contracts">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="freelancer_id"/>
+                <field name="client_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Active" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="Completed" name="filter_completed" domain="[('state', '=', 'completed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_freelance_contract_list" model="ir.ui.view">
+        <field name="name">freelance.contract.list</field>
+        <field name="model">freelance.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="freelancer_id"/>
+                <field name="agreed_amount"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'active'"
+                    decoration-success="state == 'completed'"
+                    decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_contract_form" model="ir.ui.view">
+        <field name="name">freelance.contract.form</field>
+        <field name="model">freelance.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <header>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,active,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Contract name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Assignment">
+                            <field name="job_id"/>
+                            <field name="proposal_id"/>
+                            <field name="freelancer_id"/>
+                            <field name="client_id"/>
+                        </group>
+                        <group string="Terms">
+                            <field name="agreed_amount"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">freelance.contract</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first contract
+            </p>
+            <p>
+                Manage contracts between clients and freelancers for accepted proposals.
+            </p>
+        </field>
+    </record>
+
+</odoo>

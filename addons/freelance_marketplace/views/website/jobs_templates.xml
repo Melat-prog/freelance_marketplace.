@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="jobs_page" name="Jobs Listing">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <h1 class="fm-page-title">Browse Jobs</h1>
+                    <p class="fm-page-subtitle">
+                        Search open projects, filter by budget and status, and find your next opportunity.
+                    </p>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <t t-call="freelance_marketplace.jobs_search_form"/>
+
+                    <t t-if="jobs">
+                        <div class="fm-results-summary text-muted small mb-3">
+                            Showing <strong t-esc="len(jobs)"/> job(s)
+                            <t t-if="pager"> on page <t t-esc="pager.get('page', {}).get('num', 1)"/></t>
+                        </div>
+                        <div class="row g-4">
+                            <t t-foreach="jobs" t-as="job">
+                                <div class="col-md-6 col-lg-4">
+                                    <t t-call="freelance_marketplace.job_card"/>
+                                </div>
+                            </t>
+                        </div>
+                        <t t-call="freelance_marketplace.marketplace_pagination"/>
+                    </t>
+                    <t t-else="">
+                        <div class="fm-empty-state text-center py-5">
+                            <i class="fa fa-briefcase fa-3x text-muted mb-3"/>
+                            <h3>No Jobs Found</h3>
+                            <p class="text-muted">
+                                Try adjusting your search or filters to find more listings.
+                            </p>
+                            <a href="/jobs" class="btn btn-primary fm-btn-primary">Clear Filters</a>
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+    <template id="job_detail_page" name="Job Detail">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <t t-set="breadcrumb_items" t-value="[
+                        {'label': 'Jobs', 'url': '/jobs'},
+                        {'label': job.name, 'active': True},
+                    ]"/>
+                    <t t-call="freelance_marketplace.marketplace_breadcrumbs"/>
+                    <h1 class="fm-page-title" t-esc="job.name"/>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Job Description</h5>
+                                    <div class="fm-job-description" t-if="job.description">
+                                        <p t-field="job.description"/>
+                                    </div>
+                                    <p t-else="" class="text-muted mb-0">No description provided.</p>
+                                </div>
+                            </div>
+
+                            <div class="card shadow-sm mb-4" t-if="job.skill_list">
+                                <div class="card-body">
+                                    <h5 class="card-title">Required Skills</h5>
+                                    <t t-set="skill_list" t-value="job.skill_list"/>
+                                    <t t-call="freelance_marketplace.skill_badges"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card shadow-sm fm-job-sidebar mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-4">Job Details</h5>
+                                    <div class="fm-sidebar-item">
+                                        <span class="fm-sidebar-label">Budget</span>
+                                        <span class="fm-sidebar-value">
+                                            <span t-field="job.budget"
+                                                  t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                        </span>
+                                    </div>
+                                    <div class="fm-sidebar-item" t-if="job.deadline">
+                                        <span class="fm-sidebar-label">Deadline</span>
+                                        <span class="fm-sidebar-value" t-field="job.deadline"/>
+                                    </div>
+                                    <div class="fm-sidebar-item">
+                                        <span class="fm-sidebar-label">Status</span>
+                                        <span class="fm-sidebar-value">
+                                            <t t-call="freelance_marketplace.job_state_badge"/>
+                                        </span>
+                                    </div>
+                                    <div class="fm-sidebar-item" t-if="job.client_id">
+                                        <span class="fm-sidebar-label">Client</span>
+                                        <span class="fm-sidebar-value" t-esc="job.client_id.name"/>
+                                    </div>
+                                    <hr/>
+                                    <a t-att-href="login_url"
+                                       class="btn btn-primary fm-btn-primary w-100 mb-2">
+                                        <i class="fa fa-paper-plane me-1"/> Apply Now
+                                    </a>
+                                    <a href="/jobs" class="btn btn-outline-secondary w-100">
+                                        <i class="fa fa-arrow-left"/> Back to Jobs
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-if="related_jobs">
+                        <div class="fm-related-section mt-2">
+                            <h3 class="fm-section-title mb-4">Related Jobs</h3>
+                            <div class="row g-4">
+                                <t t-foreach="related_jobs" t-as="job">
+                                    <div class="col-md-6 col-lg-4">
+                                        <t t-call="freelance_marketplace.job_card"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+</odoo>

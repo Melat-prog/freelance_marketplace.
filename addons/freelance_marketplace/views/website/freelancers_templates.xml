@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="freelancers_page" name="Freelancers Listing">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <h1 class="fm-page-title">Find Freelancers</h1>
+                    <p class="fm-page-subtitle">
+                        Search skilled professionals, filter by experience and rating, and hire with confidence.
+                    </p>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <t t-call="freelance_marketplace.freelancers_search_form"/>
+
+                    <t t-if="freelancers">
+                        <div class="fm-results-summary text-muted small mb-3">
+                            Showing <strong t-esc="len(freelancers)"/> freelancer(s)
+                            <t t-if="pager"> on page <t t-esc="pager.get('page', {}).get('num', 1)"/></t>
+                        </div>
+                        <div class="row g-4">
+                            <t t-foreach="freelancers" t-as="freelancer">
+                                <div class="col-md-6 col-lg-4 col-xl-3">
+                                    <t t-call="freelance_marketplace.freelancer_card"/>
+                                </div>
+                            </t>
+                        </div>
+                        <t t-call="freelance_marketplace.marketplace_pagination"/>
+                    </t>
+                    <t t-else="">
+                        <div class="fm-empty-state text-center py-5">
+                            <i class="fa fa-users fa-3x text-muted mb-3"/>
+                            <h3>No Freelancers Found</h3>
+                            <p class="text-muted">
+                                Try adjusting your search or filters to discover more talent.
+                            </p>
+                            <a href="/freelancers" class="btn btn-primary fm-btn-primary">Clear Filters</a>
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+    <template id="freelancer_detail_page" name="Freelancer Profile">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <t t-set="breadcrumb_items" t-value="[
+                        {'label': 'Freelancers', 'url': '/freelancers'},
+                        {'label': freelancer.name, 'active': True},
+                    ]"/>
+                    <t t-call="freelance_marketplace.marketplace_breadcrumbs"/>
+                    <h1 class="fm-page-title" t-esc="freelancer.name"/>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4 mb-lg-0">
+                            <div class="card shadow-sm fm-profile-card text-center">
+                                <div class="card-body">
+                                    <div class="fm-avatar fm-avatar-lg mx-auto mb-3">
+                                        <span t-esc="(freelancer.name or '?')[0].upper()"/>
+                                    </div>
+                                    <h4 class="mb-1" t-esc="freelancer.name"/>
+                                    <p class="text-muted mb-3">
+                                        <t t-if="freelancer.experience_level">
+                                            <span t-field="freelancer.experience_level"/>
+                                        </t>
+                                        <t t-else="">Freelancer</t>
+                                    </p>
+                                    <div class="fm-rating mb-3">
+                                        <span class="fm-stars text-warning" t-esc="freelancer.rating_stars"/>
+                                        <span class="text-muted ms-1">
+                                            (<t t-esc="'%.1f' % float(freelancer.rating or 0.0)"/>)
+                                        </span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <span t-if="freelancer.is_available"
+                                              class="badge fm-badge-available">Available</span>
+                                        <span t-else="" class="badge fm-badge-unavailable">Unavailable</span>
+                                    </div>
+                                    <div class="fm-freelancer-rate mb-3">
+                                        <span t-field="freelancer.hourly_rate"
+                                              t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                        <span class="text-muted">/hr</span>
+                                    </div>
+                                    <div class="fm-sidebar-item justify-content-center mb-2">
+                                        <span class="fm-sidebar-label me-2">Completed Projects</span>
+                                        <span class="fm-sidebar-value" t-esc="freelancer.completed_project_count"/>
+                                    </div>
+                                    <div t-if="freelancer.portfolio_url" class="mb-3">
+                                        <a t-att-href="freelancer.portfolio_url"
+                                           class="btn btn-outline-primary btn-sm"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            <i class="fa fa-external-link me-1"/> View Portfolio
+                                        </a>
+                                    </div>
+                                    <a t-att-href="login_url"
+                                       class="btn btn-primary fm-btn-primary w-100">
+                                        <i class="fa fa-handshake-o me-1"/> Hire Freelancer
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="card shadow-sm mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">About</h5>
+                                    <div class="fm-profile-bio" t-if="freelancer.bio">
+                                        <p t-field="freelancer.bio"/>
+                                    </div>
+                                    <p t-else="" class="text-muted mb-0">No biography provided.</p>
+                                </div>
+                            </div>
+
+                            <div class="card shadow-sm mb-4" t-if="freelancer.skill_list">
+                                <div class="card-body">
+                                    <h5 class="card-title">Skills</h5>
+                                    <t t-set="skill_list" t-value="freelancer.skill_list"/>
+                                    <t t-call="freelance_marketplace.skill_badges"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-if="related_freelancers">
+                        <div class="fm-related-section mt-2">
+                            <h3 class="fm-section-title mb-4">Related Freelancers</h3>
+                            <div class="row g-4">
+                                <t t-foreach="related_freelancers" t-as="freelancer">
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <t t-call="freelance_marketplace.freelancer_card"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+</odoo>

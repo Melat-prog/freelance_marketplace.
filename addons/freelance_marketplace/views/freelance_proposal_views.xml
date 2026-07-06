@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_freelance_proposal_list" model="ir.ui.view">
+        <field name="name">freelance.proposal.list</field>
+        <field name="model">freelance.proposal</field>
+        <field name="arch" type="xml">
+            <list string="Proposals">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="freelancer_id"/>
+                <field name="bid_amount"/>
+                <field name="delivery_days"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'submitted'"
+                    decoration-success="state == 'accepted'"
+                    decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_proposal_form" model="ir.ui.view">
+        <field name="name">freelance.proposal.form</field>
+        <field name="model">freelance.proposal</field>
+        <field name="arch" type="xml">
+            <form string="Proposal">
+                <header>
+                    <button name="action_accept"
+                        type="object"
+                        string="Accept Proposal"
+                        class="oe_highlight"
+                        invisible="state not in ('draft', 'submitted')"/>
+                    <button name="action_reject"
+                        type="object"
+                        string="Reject Proposal"
+                        invisible="state not in ('draft', 'submitted')"/>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,submitted,accepted,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Proposal name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Assignment">
+                            <field name="job_id"/>
+                            <field name="freelancer_id"/>
+                            <field name="contract_id"/>
+                        </group>
+                        <group string="Terms">
+                            <field name="bid_amount"/>
+                            <field name="delivery_days"/>
+                        </group>
+                    </group>
+                    <group string="Cover Letter">
+                        <field name="cover_letter" nolabel="1" placeholder="Describe your approach and qualifications..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_proposal" model="ir.actions.act_window">
+        <field name="name">Proposals</field>
+        <field name="res_model">freelance.proposal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first proposal
+            </p>
+            <p>
+                Manage freelancer proposals, bids, and cover letters for job postings.
+            </p>
+        </field>
+    </record>
+
+</odoo>

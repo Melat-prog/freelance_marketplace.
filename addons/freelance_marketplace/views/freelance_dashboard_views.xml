@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Singleton dashboard record -->
+    <record id="freelance_dashboard_main" model="freelance.dashboard">
+        <field name="name">Marketplace Dashboard</field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_dashboard_form" model="ir.ui.view">
+        <field name="name">freelance.dashboard.form</field>
+        <field name="model">freelance.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Marketplace Dashboard" create="false" delete="false" class="o_freelance_dashboard">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Marketplace Dashboard</h1>
+                    </div>
+
+                    <group string="Key Performance Indicators" class="o_freelance_kpi_section">
+                        <group>
+                            <field name="total_freelancers" readonly="1"/>
+                            <field name="total_jobs" readonly="1"/>
+                            <field name="total_projects" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="active_projects" readonly="1"/>
+                            <field name="completed_projects" readonly="1"/>
+                            <field name="total_contracts" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Progress Statistics">
+                        <group>
+                            <field name="total_milestones" readonly="1"/>
+                            <field name="approved_milestones" readonly="1"/>
+                            <field name="milestone_completion_rate" widget="progressbar" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="average_project_progress" widget="progressbar" readonly="1"/>
+                            <field name="average_rating" readonly="1"/>
+                            <field name="total_reviews" readonly="1"/>
+                            <field name="total_proposals" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">freelance.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="freelance_dashboard_main"/>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

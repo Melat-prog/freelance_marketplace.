@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_freelance_freelancer_tree" model="ir.ui.view">
+        <field name="name">freelance.freelancer.tree</field>
+        <field name="model">freelance.freelancer</field>
+        <field name="arch" type="xml">
+            <list string="Freelancers">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="experience_level"/>
+                <field name="hourly_rate"/>
+                <field name="rating"/>
+                <field name="rating_stars"/>
+                <field name="is_available"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_freelancer_form" model="ir.ui.view">
+        <field name="name">freelance.freelancer.form</field>
+        <field name="model">freelance.freelancer</field>
+        <field name="arch" type="xml">
+            <form string="Freelancer">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_projects"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-folder-open">
+                            <field name="project_count" widget="statinfo" string="Projects"/>
+                        </button>
+                        <button type="object" class="oe_stat_button" icon="fa-check-circle" disabled="1">
+                            <field name="completed_project_count" widget="statinfo" string="Completed"/>
+                        </button>
+                        <button name="action_view_contracts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o">
+                            <field name="contract_count" widget="statinfo" string="Contracts"/>
+                        </button>
+                        <button name="action_view_reviews"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-star">
+                            <field name="review_count" widget="statinfo" string="Reviews"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Freelancer name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Profile">
+                            <field name="partner_id"/>
+                            <field name="experience_level"/>
+                            <field name="is_available"/>
+                            <field name="portfolio_url" widget="url"/>
+                        </group>
+                        <group string="Rates &amp; Reputation">
+                            <field name="hourly_rate"/>
+                            <field name="rating"/>
+                            <field name="rating_stars"/>
+                        </group>
+                    </group>
+                    <group string="About">
+                        <field name="bio" nolabel="1" placeholder="Short professional biography..."/>
+                    </group>
+                    <group string="Skills">
+                        <field name="skills" nolabel="1" placeholder="e.g. Python, UI/UX Design, Data Analysis"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_freelancer" model="ir.actions.act_window">
+        <field name="name">Freelancers</field>
+        <field name="res_model">freelance.freelancer</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first freelancer profile
+            </p>
+            <p>
+                Manage freelancer profiles, skills, rates, and availability.
+            </p>
+        </field>
+    </record>
+
+</odoo>

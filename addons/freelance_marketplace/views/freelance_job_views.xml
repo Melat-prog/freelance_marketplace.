@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_freelance_job_search" model="ir.ui.view">
+        <field name="name">freelance.job.search</field>
+        <field name="model">freelance.job</field>
+        <field name="arch" type="xml">
+            <search string="Jobs">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="freelancer_id"/>
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Open" name="filter_open" domain="[('state', '=', 'open')]"/>
+                <filter string="In Progress" name="filter_in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Completed" name="filter_completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="filter_cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter string="Client" name="group_client" context="{'group_by': 'client_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_freelance_job_kanban" model="ir.ui.view">
+        <field name="name">freelance.job.kanban</field>
+        <field name="model">freelance.job</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="budget"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <div class="text-muted">
+                            <field name="budget"/>
+                        </div>
+                        <field name="state" widget="badge"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_freelance_job_list" model="ir.ui.view">
+        <field name="name">freelance.job.list</field>
+        <field name="model">freelance.job</field>
+        <field name="arch" type="xml">
+            <list string="Jobs" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="freelancer_id"/>
+                <field name="budget"/>
+                <field name="deadline"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'open'"
+                    decoration-primary="state == 'in_progress'"
+                    decoration-success="state == 'completed'"
+                    decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_job_form" model="ir.ui.view">
+        <field name="name">freelance.job.form</field>
+        <field name="model">freelance.job</field>
+        <field name="arch" type="xml">
+            <form string="Job">
+                <header>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,open,in_progress,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_proposals"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-paper-plane">
+                            <field name="proposal_count" widget="statinfo" string="Proposals"/>
+                        </button>
+                        <button name="action_view_contracts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o">
+                            <field name="contract_count" widget="statinfo" string="Contracts"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Job title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Assignment">
+                            <field name="client_id"/>
+                            <field name="freelancer_id"/>
+                        </group>
+                        <group string="Terms">
+                            <field name="budget"/>
+                            <field name="deadline"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" placeholder="Describe the job requirements..."/>
+                    </group>
+                    <group string="Required Skills">
+                        <field name="required_skills" nolabel="1" placeholder="e.g. Python, React, SEO"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_job" model="ir.actions.act_window">
+        <field name="name">Jobs</field>
+        <field name="res_model">freelance.job</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first job posting
+            </p>
+            <p>
+                Manage client job postings, assignments, budgets, and deadlines.
+            </p>
+        </field>
+    </record>
+
+</odoo>

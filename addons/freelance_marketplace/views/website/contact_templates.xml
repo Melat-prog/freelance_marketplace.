@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="contact_page" name="Contact">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <h1 class="fm-page-title">Contact Us</h1>
+                    <p class="fm-page-subtitle">
+                        Have a question or need help? We'd love to hear from you.
+                    </p>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-5">
+                            <h2 class="fm-section-title">Get in Touch</h2>
+                            <p class="text-muted mb-4">
+                                Reach out to our team for support, partnership inquiries, or general
+                                questions about the platform.
+                            </p>
+                            <ul class="list-unstyled fm-contact-info">
+                                <li>
+                                    <i class="fa fa-envelope text-primary me-2"/>
+                                    <span>support@freelance-marketplace.com</span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-phone text-primary me-2"/>
+                                    <span>+1 (555) 123-4567</span>
+                                </li>
+                                <li>
+                                    <i class="fa fa-map-marker text-primary me-2"/>
+                                    <span>123 Marketplace Street, Tech City</span>
+                                </li>
+                            </ul>
+                            <div class="fm-contact-hours mt-4">
+                                <h6>Business Hours</h6>
+                                <p class="text-muted small mb-0">
+                                    Monday – Friday: 9:00 AM – 6:00 PM<br/>
+                                    Saturday – Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card shadow-sm">
+                                <div class="card-body p-4">
+                                    <h5 class="card-title mb-4">Send a Message</h5>
+                                    <!-- UI-only contact form -->
+                                    <form action="#" method="post" onsubmit="return false;">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="contact_name">Full Name</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="contact_name"
+                                                       placeholder="John Doe"
+                                                       required="required"/>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="contact_email">Email</label>
+                                                <input type="email"
+                                                       class="form-control"
+                                                       id="contact_email"
+                                                       placeholder="john@example.com"
+                                                       required="required"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="contact_subject">Subject</label>
+                                                <input type="text"
+                                                       class="form-control"
+                                                       id="contact_subject"
+                                                       placeholder="How can we help?"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="contact_message">Message</label>
+                                                <textarea class="form-control"
+                                                          id="contact_message"
+                                                          rows="5"
+                                                          placeholder="Tell us more about your inquiry..."
+                                                          required="required"/>
+                                            </div>
+                                            <div class="col-12">
+                                                <button type="button" class="btn btn-primary fm-btn-primary">
+                                                    Send Message
+                                                </button>
+                                                <p class="text-muted small mt-2 mb-0">
+                                                    Form submission will be enabled in a future release.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+</odoo>

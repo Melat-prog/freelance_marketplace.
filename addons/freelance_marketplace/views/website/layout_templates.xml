@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="marketplace_layout" name="Freelance Marketplace Layout">
+        <t t-call="website.layout">
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+
+            <div id="wrap" class="fm-marketplace oe_structure">
+
+                <header class="fm-header">
+                    <nav class="navbar navbar-expand-lg navbar-dark fm-navbar">
+                        <div class="container">
+                            <a class="navbar-brand fm-brand" href="/">
+                                <span class="fm-brand-icon" aria-hidden="true">
+                                    <i class="fa fa-briefcase"/>
+                                </span>
+                                Freelance Marketplace
+                            </a>
+                            <button class="navbar-toggler" type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#fmNavbar"
+                                    aria-controls="fmNavbar"
+                                    aria-expanded="false"
+                                    aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"/>
+                            </button>
+                            <div class="collapse navbar-collapse" id="fmNavbar">
+                                <ul class="navbar-nav ms-auto fm-nav-links">
+                                    <li class="nav-item">
+                                        <a t-attf-class="nav-link #{'active' if page_name == 'home' else ''}"
+                                           href="/">Home</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a t-attf-class="nav-link #{'active' if page_name == 'jobs' else ''}"
+                                           href="/jobs">Jobs</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a t-attf-class="nav-link #{'active' if page_name == 'freelancers' else ''}"
+                                           href="/freelancers">Freelancers</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a t-attf-class="nav-link #{'active' if page_name == 'about' else ''}"
+                                           href="/about">About</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a t-attf-class="nav-link #{'active' if page_name == 'contact' else ''}"
+                                           href="/contact">Contact</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+                </header>
+
+                <main class="fm-main">
+                    <t t-out="0"/>
+                </main>
+
+                <footer class="fm-footer">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-lg-4">
+                                <h5 class="fm-footer-title">Freelance Marketplace</h5>
+                                <p class="fm-footer-text">
+                                    Connect with top talent and find your next project on our
+                                    AI-powered freelance platform.
+                                </p>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <h6 class="fm-footer-heading">Explore</h6>
+                                <ul class="list-unstyled fm-footer-links">
+                                    <li><a href="/jobs">Browse Jobs</a></li>
+                                    <li><a href="/freelancers">Find Freelancers</a></li>
+                                    <li><a href="/about">About Us</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6 col-lg-2">
+                                <h6 class="fm-footer-heading">Support</h6>
+                                <ul class="list-unstyled fm-footer-links">
+                                    <li><a href="/contact">Contact</a></li>
+                                    <li><a href="/about">How It Works</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-4">
+                                <h6 class="fm-footer-heading">Platform Stats</h6>
+                                <ul class="list-unstyled fm-footer-stats">
+                                    <li>
+                                        <strong t-esc="stats.get('total_freelancers', 0) if stats else 0"/>
+                                        Freelancers
+                                    </li>
+                                    <li>
+                                        <strong t-esc="stats.get('total_jobs', 0) if stats else 0"/>
+                                        Jobs Posted
+                                    </li>
+                                    <li>
+                                        <strong t-esc="stats.get('completed_projects', 0) if stats else 0"/>
+                                        Projects Completed
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <hr class="fm-footer-divider"/>
+                        <div class="fm-footer-bottom text-center">
+                            <p class="mb-0">
+                                &#169; <t t-esc="current_year"/>
+                                Freelance Marketplace. All rights reserved.
+                            </p>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="job_card" name="Job Card">
+        <div class="card fm-job-card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title fm-card-title mb-0">
+                        <a t-att-href="job.website_url" t-esc="job.name"/>
+                    </h5>
+                    <t t-call="freelance_marketplace.job_state_badge"/>
+                </div>
+                <div class="fm-job-meta mb-3">
+                    <div class="fm-meta-item">
+                        <i class="fa fa-money text-success" aria-hidden="true"/>
+                        <span t-field="job.budget"
+                              t-options="{'widget': 'monetary', 'display_currency': website.company_id.currency_id}"/>
+                    </div>
+                    <div class="fm-meta-item" t-if="job.deadline">
+                        <i class="fa fa-calendar text-primary" aria-hidden="true"/>
+                        <span t-field="job.deadline"/>
+                    </div>
+                    <div class="fm-meta-item" t-if="job.client_id">
+                        <i class="fa fa-user text-muted" aria-hidden="true"/>
+                        <span t-esc="job.client_id.name"/>
+                    </div>
+                </div>
+                <div class="mb-3" t-if="job.skill_list">
+                    <t t-set="skill_list" t-value="job.skill_list[:4]"/>
+                    <t t-call="freelance_marketplace.skill_badges"/>
+                </div>
+                <p class="card-text text-muted flex-grow-1" t-if="job.description">
+                    <t t-esc="job.description[:120]"/>
+                    <t t-if="len(job.description or '') &gt; 120">...</t>
+                </p>
+                <div class="mt-auto">
+                    <a t-att-href="job.website_url"
+                       class="btn btn-primary fm-btn-primary w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="freelancer_card" name="Freelancer Card">
+        <div class="card fm-freelancer-card h-100 shadow-sm">
+            <div class="card-body text-center d-flex flex-column">
+                <div class="fm-avatar mx-auto mb-3">
+                    <span t-esc="(freelancer.name or '?')[0].upper()"/>
+                </div>
+                <h5 class="card-title fm-card-title mb-1">
+                    <a t-att-href="freelancer.website_url" t-esc="freelancer.name"/>
+                </h5>
+                <p class="text-muted small mb-2">
+                    <t t-if="freelancer.experience_level">
+                        <span t-field="freelancer.experience_level"/>
+                    </t>
+                    <t t-else="">Freelancer</t>
+                </p>
+                <div class="fm-rating mb-2">
+                    <span class="fm-stars text-warning" t-esc="freelancer.rating_stars"/>
+                    <span class="text-muted small ms-1">
+                        (<t t-esc="'%.1f' % float(freelancer.rating or 0.0)"/>)
+                    </span>
+                </div>
+                <div class="fm-freelancer-rate mb-2">
+                    <span t-field="freelancer.hourly_rate"
+                          t-options="{'widget': 'monetary', 'display_currency': website.company_id.currency_id}"/>
+                    <span class="text-muted">/hr</span>
+                </div>
+                <div class="mb-3" t-if="freelancer.skill_list">
+                    <t t-set="skill_list" t-value="freelancer.skill_list[:3]"/>
+                    <t t-call="freelance_marketplace.skill_badges"/>
+                </div>
+                <div class="mt-auto d-flex flex-column gap-2">
+                    <span t-if="freelancer.is_available"
+                          class="badge fm-badge-available">Available</span>
+                    <span t-else="" class="badge fm-badge-unavailable">Unavailable</span>
+                    <a t-att-href="freelancer.website_url"
+                       class="btn btn-outline-primary btn-sm">
+                        View Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </template>
+
+</odoo>

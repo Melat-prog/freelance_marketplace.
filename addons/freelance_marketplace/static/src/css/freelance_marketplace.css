@@ -1,0 +1,10 @@
+/*
+ * Freelance Marketplace ERP — backend styles.
+ */
+
+.o_freelance_dashboard .o_freelance_kpi_section .o_field_widget span,
+.o_freelance_dashboard .o_freelance_kpi_section .o_field_widget input {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--o-brand-primary, #714B67);
+}

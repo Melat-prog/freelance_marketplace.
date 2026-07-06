@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_freelance_milestone_search" model="ir.ui.view">
+        <field name="name">freelance.milestone.search</field>
+        <field name="model">freelance.milestone</field>
+        <field name="arch" type="xml">
+            <search string="Milestones">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="contract_id"/>
+                <field name="client_id"/>
+                <field name="freelancer_id"/>
+                <filter string="Pending" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Submitted" name="filter_submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Rejected" name="filter_rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter string="Not Funded" name="filter_not_funded" domain="[('escrow_state', '=', 'not_funded')]"/>
+                <filter string="Funded" name="filter_funded" domain="[('escrow_state', '=', 'funded')]"/>
+                <filter string="Released" name="filter_released" domain="[('escrow_state', '=', 'released')]"/>
+                <group>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Contract" name="group_contract" context="{'group_by': 'contract_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Escrow" name="group_escrow" context="{'group_by': 'escrow_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_freelance_milestone_list" model="ir.ui.view">
+        <field name="name">freelance.milestone.list</field>
+        <field name="model">freelance.milestone</field>
+        <field name="arch" type="xml">
+            <list string="Milestones">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="contract_id"/>
+                <field name="client_id"/>
+                <field name="freelancer_id"/>
+                <field name="due_date"/>
+                <field name="amount"/>
+                <field name="escrow_state"
+                    widget="badge"
+                    decoration-muted="escrow_state == 'not_funded'"
+                    decoration-info="escrow_state == 'funded'"
+                    decoration-success="escrow_state == 'released'"/>
+                <field name="submission_count"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'submitted'"
+                    decoration-success="state == 'approved'"
+                    decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_milestone_form" model="ir.ui.view">
+        <field name="name">freelance.milestone.form</field>
+        <field name="model">freelance.milestone</field>
+        <field name="arch" type="xml">
+            <form string="Milestone">
+                <header>
+                    <button name="action_fund_milestone"
+                        type="object"
+                        string="Fund Milestone"
+                        class="oe_highlight"
+                        invisible="escrow_state != 'not_funded'"/>
+                    <button name="action_submit"
+                        type="object"
+                        string="Submit Work"
+                        class="oe_highlight"
+                        invisible="state != 'pending' or escrow_state != 'funded'"/>
+                    <button name="action_approve"
+                        type="object"
+                        string="Approve &amp; Release Funds"
+                        class="oe_highlight"
+                        invisible="state != 'submitted'"/>
+                    <button name="action_reject"
+                        type="object"
+                        string="Reject"
+                        invisible="state != 'submitted'"/>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="pending,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_submissions"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-upload">
+                            <field name="submission_count" widget="statinfo" string="Submissions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Milestone name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Project Context">
+                            <field name="project_id"/>
+                            <field name="contract_id"/>
+                            <field name="client_id"/>
+                            <field name="freelancer_id"/>
+                        </group>
+                        <group string="Timeline &amp; Money">
+                            <field name="due_date"/>
+                            <field name="amount"/>
+                            <field name="escrow_state" widget="badge"/>
+                            <field name="state" widget="badge"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" placeholder="Describe the milestone deliverables..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_milestone" model="ir.actions.act_window">
+        <field name="name">Milestones</field>
+        <field name="res_model">freelance.milestone</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first milestone
+            </p>
+            <p>
+                Track project milestones, escrow funding, deliverables, and approval workflow.
+            </p>
+        </field>
+    </record>
+
+</odoo>

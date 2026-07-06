@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root application menu -->
+    <menuitem
+        id="menu_freelance_marketplace_root"
+        name="Freelance Marketplace"
+        sequence="10"/>
+
+    <!-- Child menus: load after window actions in view files -->
+    <menuitem
+        id="menu_freelance_dashboard"
+        name="Dashboard"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_dashboard"
+        sequence="5"/>
+
+    <menuitem
+        id="menu_freelance_freelancer"
+        name="Freelancers"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_freelancer"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_freelance_job"
+        name="Jobs"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_job"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_freelance_proposal"
+        name="Proposals"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_proposal"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_freelance_contract"
+        name="Contracts"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_contract"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_freelance_project"
+        name="Projects"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_project"
+        sequence="50"/>
+
+    <menuitem
+        id="menu_freelance_milestone"
+        name="Milestones"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_milestone"
+        sequence="55"/>
+
+    <menuitem
+        id="menu_freelance_submission"
+        name="Submissions"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_submission"
+        sequence="57"/>
+
+    <menuitem
+        id="menu_freelance_review"
+        name="Reviews"
+        parent="freelance_marketplace.menu_freelance_marketplace_root"
+        action="freelance_marketplace.action_freelance_review"
+        sequence="65"/>
+
+</odoo>

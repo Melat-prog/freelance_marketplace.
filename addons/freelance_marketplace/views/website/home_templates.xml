@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="homepage" name="Marketplace Home">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-hero">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <h1 class="fm-hero-title">
+                                Find Top Freelancers &amp; Great Projects
+                            </h1>
+                            <p class="fm-hero-subtitle">
+                                The AI-powered marketplace connecting businesses with skilled
+                                professionals. Post jobs, hire talent, and deliver projects with confidence.
+                            </p>
+                        </div>
+                        <div class="col-lg-5 d-none d-lg-block text-end">
+                            <div class="fm-hero-graphic" aria-hidden="true">
+                                <i class="fa fa-users fa-5x"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-search-section">
+                <div class="container">
+                    <div class="fm-search-bar shadow">
+                        <form action="/jobs" method="get" role="search">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-md-5">
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fa fa-search" aria-hidden="true"/>
+                                        </span>
+                                        <input type="search"
+                                               name="search"
+                                               class="form-control"
+                                               placeholder="Search jobs, skills, or keywords..."
+                                               aria-label="Search"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select class="form-select" name="sort" aria-label="Sort">
+                                        <option value="newest">Newest Jobs</option>
+                                        <option value="highest_budget">Highest Budget</option>
+                                        <option value="lowest_budget">Lowest Budget</option>
+                                        <option value="alphabetical">Alphabetical</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-primary fm-btn-primary w-100">
+                                        Search Jobs
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <a href="/freelancers" class="small text-muted">
+                                    Looking for talent? Search freelancers instead
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <div class="fm-section-header">
+                        <h2 class="fm-section-title">Featured Jobs</h2>
+                        <a href="/jobs" class="fm-section-link">View all jobs <i class="fa fa-arrow-right"/></a>
+                    </div>
+                    <div class="row g-4">
+                        <t t-if="featured_jobs">
+                            <t t-foreach="featured_jobs" t-as="job">
+                                <div class="col-md-6 col-lg-4">
+                                    <t t-call="freelance_marketplace.job_card"/>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div class="col-12">
+                                <div class="fm-empty-state text-center py-5">
+                                    <i class="fa fa-briefcase fa-3x text-muted mb-3"/>
+                                    <p class="text-muted mb-0">No open jobs at the moment. Check back soon!</p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-section fm-section-alt">
+                <div class="container">
+                    <div class="fm-section-header">
+                        <h2 class="fm-section-title">Featured Freelancers</h2>
+                        <a href="/freelancers" class="fm-section-link">
+                            View all freelancers <i class="fa fa-arrow-right"/>
+                        </a>
+                    </div>
+                    <div class="row g-4">
+                        <t t-if="featured_freelancers">
+                            <t t-foreach="featured_freelancers" t-as="freelancer">
+                                <div class="col-md-6 col-lg-4">
+                                    <t t-call="freelance_marketplace.freelancer_card"/>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div class="col-12">
+                                <div class="fm-empty-state text-center py-5">
+                                    <i class="fa fa-user fa-3x text-muted mb-3"/>
+                                    <p class="text-muted mb-0">No freelancers available yet.</p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-section fm-stats-section">
+                <div class="container">
+                    <h2 class="fm-section-title text-center mb-5">Platform at a Glance</h2>
+                    <div class="row g-4 text-center">
+                        <div class="col-6 col-md-3">
+                            <div class="fm-stat-card">
+                                <div class="fm-stat-value" t-esc="stats.get('total_freelancers', 0) if stats else 0"/>
+                                <div class="fm-stat-label">Freelancers</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="fm-stat-card">
+                                <div class="fm-stat-value" t-esc="stats.get('total_jobs', 0) if stats else 0"/>
+                                <div class="fm-stat-label">Jobs Posted</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="fm-stat-card">
+                                <div class="fm-stat-value" t-esc="stats.get('total_projects', 0) if stats else 0"/>
+                                <div class="fm-stat-label">Projects</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="fm-stat-card">
+                                <div class="fm-stat-value">
+                                    <t t-esc="'%.1f' % (stats.get('average_rating', 0.0) or 0.0) if stats else '0.0'"/>
+                                    <i class="fa fa-star text-warning fa-sm"/>
+                                </div>
+                                <div class="fm-stat-label">Avg. Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-cta-section">
+                <div class="container text-center">
+                    <h2 class="fm-cta-title">Ready to Get Started?</h2>
+                    <p class="fm-cta-text">
+                        Whether you need to hire talent or find your next project,
+                        our marketplace has you covered.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="/jobs" class="btn btn-light btn-lg fm-btn-cta">
+                            Browse Jobs
+                        </a>
+                        <a href="/freelancers" class="btn btn-outline-light btn-lg fm-btn-cta-outline">
+                            Find Freelancers
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+</odoo>

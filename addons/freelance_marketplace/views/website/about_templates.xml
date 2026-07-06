@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="about_page" name="About">
+        <t t-call="freelance_marketplace.marketplace_layout">
+
+            <section class="fm-page-header">
+                <div class="container">
+                    <h1 class="fm-page-title">About Us</h1>
+                    <p class="fm-page-subtitle">
+                        Building the future of freelance work with AI-powered tools and seamless workflows.
+                    </p>
+                </div>
+            </section>
+
+            <section class="fm-section">
+                <div class="container">
+                    <div class="row g-5 align-items-center mb-5">
+                        <div class="col-lg-6">
+                            <h2 class="fm-section-title">Our Mission</h2>
+                            <p class="lead text-muted">
+                                We connect businesses with talented freelancers through a transparent,
+                                efficient marketplace built on Odoo's enterprise-grade platform.
+                            </p>
+                            <p>
+                                From job posting to contract management, milestone tracking, and reviews,
+                                every step of the freelance workflow is handled in one integrated system.
+                            </p>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="fm-about-feature-grid">
+                                <div class="fm-about-feature">
+                                    <i class="fa fa-shield text-primary fa-2x mb-2"/>
+                                    <h5>Secure Contracts</h5>
+                                    <p class="text-muted small mb-0">
+                                        Milestone-based payments with escrow protection.
+                                    </p>
+                                </div>
+                                <div class="fm-about-feature">
+                                    <i class="fa fa-line-chart text-primary fa-2x mb-2"/>
+                                    <h5>AI-Powered Matching</h5>
+                                    <p class="text-muted small mb-0">
+                                        Smart recommendations to find the right talent faster.
+                                    </p>
+                                </div>
+                                <div class="fm-about-feature">
+                                    <i class="fa fa-star text-primary fa-2x mb-2"/>
+                                    <h5>Verified Reviews</h5>
+                                    <p class="text-muted small mb-0">
+                                        Transparent ratings from completed projects.
+                                    </p>
+                                </div>
+                                <div class="fm-about-feature">
+                                    <i class="fa fa-cogs text-primary fa-2x mb-2"/>
+                                    <h5>End-to-End Workflow</h5>
+                                    <p class="text-muted small mb-0">
+                                        Jobs, proposals, contracts, and delivery in one place.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fm-how-it-works">
+                        <h2 class="fm-section-title text-center mb-5">How It Works</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4 text-center">
+                                <div class="fm-step-number">1</div>
+                                <h5>Post a Job</h5>
+                                <p class="text-muted">
+                                    Clients describe their project, set a budget, and publish the job
+                                    to the marketplace.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="fm-step-number">2</div>
+                                <h5>Receive Proposals</h5>
+                                <p class="text-muted">
+                                    Freelancers submit proposals with bids and timelines. Clients
+                                    review and select the best fit.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="fm-step-number">3</div>
+                                <h5>Deliver &amp; Review</h5>
+                                <p class="text-muted">
+                                    Work is delivered through milestones, payments are released on
+                                    approval, and both parties leave reviews.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fm-cta-section">
+                <div class="container text-center">
+                    <h2 class="fm-cta-title">Join Our Growing Community</h2>
+                    <p class="fm-cta-text">
+                        Explore open jobs and talented freelancers on our marketplace today.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="/jobs" class="btn btn-light btn-lg fm-btn-cta">Browse Jobs</a>
+                        <a href="/contact" class="btn btn-outline-light btn-lg fm-btn-cta-outline">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+</odoo>

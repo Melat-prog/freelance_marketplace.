@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="marketplace_breadcrumbs" name="Marketplace Breadcrumbs">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb fm-breadcrumb mb-2">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <t t-foreach="breadcrumb_items" t-as="item">
+                    <li t-if="item.get('active')"
+                        class="breadcrumb-item active"
+                        aria-current="page"
+                        t-esc="item['label']"/>
+                    <li t-else="" class="breadcrumb-item">
+                        <a t-att-href="item['url']" t-esc="item['label']"/>
+                    </li>
+                </t>
+            </ol>
+        </nav>
+    </template>
+
+    <template id="marketplace_pagination" name="Marketplace Pagination">
+        <t t-if="pager and pager.get('page_count', 0) &gt; 1">
+            <nav class="fm-pagination mt-4" aria-label="Page navigation">
+                <t t-call="website.pager"/>
+            </nav>
+        </t>
+    </template>
+
+    <template id="jobs_search_form" name="Jobs Search &amp; Filters">
+        <div class="card shadow-sm fm-filter-card mb-4">
+            <div class="card-body">
+                <form action="/jobs" method="get" role="search" class="fm-search-form">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-4">
+                            <label class="form-label small text-muted" for="jobs-search">Keyword</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa fa-search" aria-hidden="true"/>
+                                </span>
+                                <input type="search"
+                                       id="jobs-search"
+                                       name="search"
+                                       class="form-control"
+                                       placeholder="Search jobs, skills, clients..."
+                                       t-att-value="search_ctx.get('search', '')"/>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="jobs-status">Status</label>
+                            <select id="jobs-status" name="state" class="form-select">
+                                <option value="open" t-att-selected="search_ctx.get('state') == 'open' and 'selected' or None">Open</option>
+                                <option value="in_progress" t-att-selected="search_ctx.get('state') == 'in_progress' and 'selected' or None">In Progress</option>
+                                <option value="completed" t-att-selected="search_ctx.get('state') == 'completed' and 'selected' or None">Completed</option>
+                                <option value="draft" t-att-selected="search_ctx.get('state') == 'draft' and 'selected' or None">Draft</option>
+                                <option value="cancelled" t-att-selected="search_ctx.get('state') == 'cancelled' and 'selected' or None">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="jobs-budget-min">Min Budget</label>
+                            <input type="number"
+                                   id="jobs-budget-min"
+                                   name="budget_min"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Min"
+                                   t-att-value="search_ctx.get('budget_min', '')"/>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="jobs-budget-max">Max Budget</label>
+                            <input type="number"
+                                   id="jobs-budget-max"
+                                   name="budget_max"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Max"
+                                   t-att-value="search_ctx.get('budget_max', '')"/>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="jobs-sort">Sort By</label>
+                            <select id="jobs-sort" name="sort" class="form-select">
+                                <option value="newest" t-att-selected="search_ctx.get('sort') == 'newest' and 'selected' or None">Newest</option>
+                                <option value="highest_budget" t-att-selected="search_ctx.get('sort') == 'highest_budget' and 'selected' or None">Highest Budget</option>
+                                <option value="lowest_budget" t-att-selected="search_ctx.get('sort') == 'lowest_budget' and 'selected' or None">Lowest Budget</option>
+                                <option value="alphabetical" t-att-selected="search_ctx.get('sort') == 'alphabetical' and 'selected' or None">Alphabetical</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-lg-auto">
+                            <button type="submit" class="btn btn-primary fm-btn-primary w-100">
+                                <i class="fa fa-filter me-1"/> Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <template id="freelancers_search_form" name="Freelancers Search &amp; Filters">
+        <div class="card shadow-sm fm-filter-card mb-4">
+            <div class="card-body">
+                <form action="/freelancers" method="get" role="search" class="fm-search-form">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-lg-4">
+                            <label class="form-label small text-muted" for="freelancers-search">Keyword</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa fa-search" aria-hidden="true"/>
+                                </span>
+                                <input type="search"
+                                       id="freelancers-search"
+                                       name="search"
+                                       class="form-control"
+                                       placeholder="Search name, bio, skills..."
+                                       t-att-value="search_ctx.get('search', '')"/>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="freelancers-experience">Experience</label>
+                            <select id="freelancers-experience" name="experience_level" class="form-select">
+                                <option value="" t-att-selected="not search_ctx.get('experience_level') and 'selected' or None">All Levels</option>
+                                <option value="beginner" t-att-selected="search_ctx.get('experience_level') == 'beginner' and 'selected' or None">Beginner</option>
+                                <option value="intermediate" t-att-selected="search_ctx.get('experience_level') == 'intermediate' and 'selected' or None">Intermediate</option>
+                                <option value="expert" t-att-selected="search_ctx.get('experience_level') == 'expert' and 'selected' or None">Expert</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="freelancers-availability">Availability</label>
+                            <select id="freelancers-availability" name="availability" class="form-select">
+                                <option value="" t-att-selected="not search_ctx.get('availability') and 'selected' or None">All</option>
+                                <option value="available" t-att-selected="search_ctx.get('availability') == 'available' and 'selected' or None">Available</option>
+                                <option value="unavailable" t-att-selected="search_ctx.get('availability') == 'unavailable' and 'selected' or None">Unavailable</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="freelancers-rating">Min Rating</label>
+                            <select id="freelancers-rating" name="rating_min" class="form-select">
+                                <option value="" t-att-selected="not search_ctx.get('rating_min') and 'selected' or None">Any Rating</option>
+                                <option value="3" t-att-selected="search_ctx.get('rating_min') == '3' and 'selected' or None">3+ Stars</option>
+                                <option value="4" t-att-selected="search_ctx.get('rating_min') == '4' and 'selected' or None">4+ Stars</option>
+                                <option value="4.5" t-att-selected="search_ctx.get('rating_min') == '4.5' and 'selected' or None">4.5+ Stars</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 col-lg-2">
+                            <label class="form-label small text-muted" for="freelancers-sort">Sort By</label>
+                            <select id="freelancers-sort" name="sort" class="form-select">
+                                <option value="highest_rated" t-att-selected="search_ctx.get('sort') == 'highest_rated' and 'selected' or None">Highest Rated</option>
+                                <option value="newest" t-att-selected="search_ctx.get('sort') == 'newest' and 'selected' or None">Newest</option>
+                                <option value="alphabetical" t-att-selected="search_ctx.get('sort') == 'alphabetical' and 'selected' or None">Alphabetical</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-lg-auto">
+                            <button type="submit" class="btn btn-primary fm-btn-primary w-100">
+                                <i class="fa fa-filter me-1"/> Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <template id="skill_badges" name="Skill Badges">
+        <div class="fm-skill-badges" t-if="skill_list">
+            <t t-foreach="skill_list" t-as="skill">
+                <span class="badge fm-skill-badge me-1 mb-1" t-esc="skill"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="job_state_badge" name="Job State Badge">
+        <span t-if="job.state == 'open'" class="badge bg-success">Open</span>
+        <span t-elif="job.state == 'in_progress'" class="badge bg-primary">In Progress</span>
+        <span t-elif="job.state == 'completed'" class="badge bg-secondary">Completed</span>
+        <span t-elif="job.state == 'cancelled'" class="badge bg-danger">Cancelled</span>
+        <span t-else="" class="badge bg-light text-dark">Draft</span>
+    </template>
+
+</odoo>

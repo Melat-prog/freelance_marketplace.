@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Search View -->
+    <record id="view_freelance_project_search" model="ir.ui.view">
+        <field name="name">freelance.project.search</field>
+        <field name="model">freelance.project</field>
+        <field name="arch" type="xml">
+            <search string="Projects">
+                <field name="name"/>
+                <field name="freelancer_id"/>
+                <field name="client_id"/>
+                <filter string="Active" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="Review" name="filter_review" domain="[('state', '=', 'review')]"/>
+                <filter string="Completed" name="filter_completed" domain="[('state', '=', 'completed')]"/>
+                <group>
+                    <filter string="Freelancer" name="group_freelancer" context="{'group_by': 'freelancer_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_freelance_project_kanban" model="ir.ui.view">
+        <field name="name">freelance.project.kanban</field>
+        <field name="model">freelance.project</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="progress"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="progress" widget="progressbar"/>
+                        <field name="state" widget="badge"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_freelance_project_list" model="ir.ui.view">
+        <field name="name">freelance.project.list</field>
+        <field name="model">freelance.project</field>
+        <field name="arch" type="xml">
+            <list string="Projects" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="freelancer_id"/>
+                <field name="client_id"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="start_date"/>
+                <field name="deadline"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'active'"
+                    decoration-warning="state == 'review'"
+                    decoration-success="state == 'completed'"
+                    decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_project_form" model="ir.ui.view">
+        <field name="name">freelance.project.form</field>
+        <field name="model">freelance.project</field>
+        <field name="arch" type="xml">
+            <form string="Project">
+                <header>
+                    <button name="action_start"
+                        type="object"
+                        string="Start"
+                        class="oe_highlight"
+                        invisible="state != 'draft'"/>
+                    <button name="action_review"
+                        type="object"
+                        string="Send to Review"
+                        class="oe_highlight"
+                        invisible="state != 'active'"/>
+                    <button name="action_complete"
+                        type="object"
+                        string="Complete"
+                        class="oe_highlight"
+                        invisible="state != 'review'"/>
+                    <button name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state in ('completed', 'cancelled')"/>
+                    <button name="action_create_review"
+                        type="object"
+                        string="Create Review"
+                        invisible="state != 'completed'"/>
+                    <field name="progress" widget="progressbar"/>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,active,review,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_milestones"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-flag">
+                            <field name="milestone_count" widget="statinfo" string="Milestones"/>
+                        </button>
+                        <button name="action_view_submissions"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-upload">
+                            <field name="submission_count" widget="statinfo" string="Submissions"/>
+                        </button>
+                        <button name="action_view_reviews"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-star">
+                            <field name="review_count" widget="statinfo" string="Reviews"/>
+                        </button>
+                        <button name="action_view_deliverables"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-tasks">
+                            <field name="deliverable_count" widget="statinfo" string="Deliverables"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Project name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Contract">
+                            <field name="contract_id"/>
+                            <field name="freelancer_id"/>
+                            <field name="client_id"/>
+                            <field name="budget"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="start_date"/>
+                            <field name="deadline"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Milestones" name="milestones">
+                            <field name="milestone_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="due_date"/>
+                                    <field name="amount"/>
+                                    <field name="escrow_state"
+                                        widget="badge"
+                                        decoration-muted="escrow_state == 'not_funded'"
+                                        decoration-info="escrow_state == 'funded'"
+                                        decoration-success="escrow_state == 'released'"/>
+                                    <field name="state"
+                                        widget="badge"
+                                        decoration-info="state == 'submitted'"
+                                        decoration-success="state == 'approved'"
+                                        decoration-danger="state == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deliverables" name="deliverables">
+                            <field name="deliverable_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                    <field name="state"
+                                        widget="badge"
+                                        decoration-info="state == 'submitted'"
+                                        decoration-success="state == 'approved'"
+                                        decoration-danger="state == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_freelance_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">freelance.project</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first project
+            </p>
+            <p>
+                Manage project delivery, milestone progress, and deliverables for active contracts.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_freelance_deliverable_list" model="ir.ui.view">
+        <field name="name">freelance.deliverable.list</field>
+        <field name="model">freelance.deliverable</field>
+        <field name="arch" type="xml">
+            <list string="Deliverables">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="description"/>
+                <field name="state"
+                    widget="badge"
+                    decoration-info="state == 'submitted'"
+                    decoration-success="state == 'approved'"
+                    decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_freelance_deliverable_form" model="ir.ui.view">
+        <field name="name">freelance.deliverable.form</field>
+        <field name="model">freelance.deliverable</field>
+        <field name="arch" type="xml">
+            <form string="Deliverable">
+                <header>
+                    <button name="action_submit"
+                        type="object"
+                        string="Submit"
+                        class="oe_highlight"
+                        invisible="state != 'pending'"/>
+                    <button name="action_approve"
+                        type="object"
+                        string="Approve"
+                        class="oe_highlight"
+                        invisible="state != 'submitted'"/>
+                    <button name="action_reject"
+                        type="object"
+                        string="Reject"
+                        invisible="state != 'submitted'"/>
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="pending,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Deliverable name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="project_id"/>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" placeholder="Describe the deliverable..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
